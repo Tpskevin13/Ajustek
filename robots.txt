@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tpskevin13.github.io/ajustek-web/sitemap.xml
+Sitemap: https://tpskevin13.github.io/Ajustek/sitemap.xml
