@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseñas de clientes — Ajustek</title>
+<meta name="description" content="Reseñas de clientes de Ajustek, servicio técnico en General Las Heras. Contanos tu experiencia y ayudá a otros vecinos a elegir.">
+<link rel="canonical" href="https://tpskevin13.github.io/Ajustek/resenas.html">
+<meta name="theme-color" content="#0f6fde">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tpskevin13.github.io/Ajustek/resenas.html">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Ajustek">
+<meta property="og:title" content="Reseñas de clientes — Ajustek">
+<meta property="og:description" content="Experiencias reales de clientes de Ajustek en General Las Heras. Dejá tu reseña.">
+<meta property="og:image" content="https://tpskevin13.github.io/Ajustek/assets/img/og.png">
+<link rel="icon" href="assets/img/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Ajustek, ir al inicio">
+      <img src="assets/img/logo-tile.png" alt="" width="38" height="38">
+      <span class="brand-word">AJUSTEK</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#proceso">Cómo trabajamos</a>
+      <a href="resenas.html" aria-current="page">Reseñas</a>
+      <a href="index.html#preguntas">Preguntas</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a class="btn btn--primary btn--sm" href="index.html#contacto">Pedir turno</a>
+    </nav>
+
+    <a class="btn btn--primary btn--sm header-cta" href="index.html#contacto">Pedir turno
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="reviews-hero">
+    <div class="container">
+      <span class="eyebrow">Reseñas</span>
+      <h1>Tu experiencia con Ajustek</h1>
+      <p>Las reseñas las escriben clientes reales. Si ya te atendimos, contanos cómo te fue: nos ayuda a mejorar y a que otros vecinos nos conozcan.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#dejar-resena">Dejar mi reseña</a>
+        <a class="btn btn--ghost" href="index.html#contacto">Pedir turno</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEÑAS PUBLICADAS ================= -->
+  <section class="section" aria-labelledby="resenas-title">
+    <div class="container">
+      <div class="reviews-head">
+        <div class="section-head">
+          <span class="eyebrow">Opiniones</span>
+          <h2 id="resenas-title">Lo que dicen nuestros clientes</h2>
+          <p class="lead">Publicamos solo reseñas reales, con autorización.</p>
+        </div>
+        <a class="btn btn--ghost" href="#dejar-resena">Escribir una reseña</a>
+      </div>
+
+      <div class="reviews-grid" id="resenasList"></div>
+    </div>
+  </section>
+
+  <!-- ================= DEJAR RESEÑA ================= -->
+  <section class="section section--tint" id="dejar-resena">
+    <div class="container review-form-wrap">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Tu opinión</span>
+        <h2>Dejá tu reseña</h2>
+        <p class="lead">Contanos cómo te fue. La reseña se envía por WhatsApp y la publicamos si nos autorizás.</p>
+      </div>
+
+      <div class="review-form-card">
+        <form id="reviewForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="reviewNombre">Tu nombre</label>
+              <input id="reviewNombre" name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Nombre" required>
+            </div>
+            <div class="field">
+              <label for="reviewPuntaje">Puntaje</label>
+              <select id="reviewPuntaje" name="puntaje" required>
+                <option value="">Elegí una opción</option>
+                <option value="5">★★★★★ — Excelente</option>
+                <option value="4">★★★★☆ — Muy bueno</option>
+                <option value="3">★★★☆☆ — Bueno</option>
+                <option value="2">★★☆☆☆ — Regular</option>
+                <option value="1">★☆☆☆☆ — Malo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reviewServicio">Equipo o servicio <span class="optional">(opcional)</span></label>
+            <input id="reviewServicio" name="servicio" type="text" maxlength="60" placeholder="Notebook, PC, celular, copia de seguridad…">
+          </div>
+
+          <div class="field">
+            <label for="reviewTexto">Tu reseña</label>
+            <textarea id="reviewTexto" name="texto" maxlength="700" minlength="10" placeholder="Contanos qué te pareció el servicio…" required></textarea>
+            <span class="field-hint">Máximo 700 caracteres.</span>
+          </div>
+
+          <div class="check-field">
+            <input type="checkbox" id="reviewAutorizo" name="autorizo" required>
+            <label for="reviewAutorizo">Autorizo a publicar mi nombre, puntaje, equipo o servicio y comentario en este sitio. <a href="privacidad.html" target="_blank" rel="noopener">Ver política de privacidad</a>.</label>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Enviar reseña por WhatsApp</button>
+          <p class="review-status" id="reviewStatus" role="status" aria-live="polite" hidden></p>
+          <p class="fine">No guardamos la reseña en el sitio: se envía desde tu WhatsApp. No pedimos contraseñas, datos bancarios ni códigos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-tile.png" alt="Ajustek" width="42" height="42">
+          <span class="brand-word">AJUSTEK</span>
+        </a>
+        <p>Servicio técnico de PC, notebooks y celulares en General Las Heras. Diagnóstico claro, presupuesto antes de reparar y garantía de 30 días.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#proceso">Cómo trabajamos</a>
+        <a href="resenas.html">Reseñas</a>
+        <a href="index.html#preguntas">Preguntas</a>
+        <a href="index.html#contacto">Contacto</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <a href="index.html#servicios">Diagnóstico</a>
+        <a href="index.html#servicios">Limpieza y temperatura</a>
+        <a href="index.html#servicios">Sistema y programas</a>
+        <a href="index.html#servicios">SSD, RAM y datos</a>
+        <a href="index.html#servicios">Armado de PC</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/5492227597020" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="tel:+5492227597020">+54 9 2227 59-7020</a>
+        <a href="mailto:ajustekcontacto@gmail.com">ajustekcontacto@gmail.com</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Chacabuco+675%2C+General+Las+Heras%2C+Buenos+Aires" target="_blank" rel="noopener">Chacabuco 675, Gral. Las Heras</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Ajustek · General Las Heras, Buenos Aires</span>
+      <div class="legal-links">
+        <a href="terminos.html">Términos y Condiciones</a>
+        <a href="privacidad.html">Privacidad y Cookies</a>
+        <button type="button" data-cookie-open>Preferencias de cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20consultar%20por%20mi%20equipo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.04a9.9 9.9 0 0 0-8.5 14.97L2 22l5.12-1.5a9.9 9.9 0 1 0 4.92-18.46Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.04.89.9-2.96-.2-.31a8.2 8.2 0 1 1 6.82 3.7Zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.13.17 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+</a>
+
+<!-- ================= COOKIES ================= -->
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies" aria-live="polite">
+  <div class="cb-head">
+    <img src="assets/img/logo-tile.png" alt="">
+    <strong>Cookies y privacidad</strong>
+  </div>
+  <p>Usamos almacenamiento técnico para recordar tu elección. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
+  <div class="cb-actions">
+    <button class="btn btn--primary" type="button" data-cookie-accept>Aceptar todas</button>
+    <button class="btn btn--ghost" type="button" data-cookie-reject>Rechazar</button>
+    <button class="btn btn--ghost" type="button" data-cookie-prefs>Personalizar</button>
+  </div>
+</div>
+
+<div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-cookie-close aria-label="Cerrar">
+      <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h2 id="cookieModalTitle">Preferencias de cookies</h2>
+    <p class="modal-sub">Elegí qué querés permitir. Podés cambiarlo cuando quieras desde el pie de página.</p>
+
+    <div class="pref">
+      <div class="pref-body">
+        <h3>Necesarias <span class="tag">Siempre activas</span></h3>
+        <p>Guardan tu elección de cookies para que no tengamos que preguntarte en cada visita. No identifican a personas.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" checked disabled aria-label="Cookies necesarias, siempre activas">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="pref">
+      <div class="pref-body">
+        <h3>Análisis</h3>
+        <p>Medición anónima y local de las páginas que visitás (se guarda en tu navegador, no se envía a terceros).</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="prefAnalytics" aria-label="Permitir cookies de análisis">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="pref">
+      <div class="pref-body">
+        <h3>Publicidad</h3>
+        <p>No usamos cookies de publicidad. La opción queda disponible por si el sitio incorpora campañas en el futuro.</p>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="prefMarketing" aria-label="Permitir cookies de publicidad">
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn--ghost" type="button" data-cookie-reject>Todas OFF</button>
+      <button class="btn btn--primary" type="button" data-cookie-save>Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data/resenas.js" defer></script>
+<script src="assets/js/sitio.js" defer></script>
+</body>
+</html>

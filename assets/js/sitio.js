@@ -93,6 +93,114 @@
     });
   }
 
+  /* ---------- Reseñas publicadas ---------- */
+  var REVIEWS = (function () {
+    var raw = window.AJUSTEK_RESENAS;
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (r) {
+      if (!r) return false;
+      var nombre = String(r.nombre || '').trim();
+      var texto = String(r.texto || '').trim();
+      var puntaje = parseInt(r.puntaje, 10);
+      return !!nombre && !!texto && puntaje >= 1 && puntaje <= 5;
+    });
+  })();
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function starsHtml(rating) {
+    var n = Math.max(1, Math.min(5, parseInt(rating, 10) || 1));
+    var stars = '';
+    for (var i = 1; i <= 5; i++) stars += i <= n ? '★' : '☆';
+    return '<span class="review-stars" role="img" aria-label="' + n + ' de 5 estrellas">' + stars + '</span>';
+  }
+
+  function reviewCardHtml(r) {
+    var nombreRaw = String(r.nombre).trim();
+    var nombre = escapeHtml(nombreRaw);
+    var texto = escapeHtml(String(r.texto).trim());
+    var servicio = r.servicio ? escapeHtml(String(r.servicio).trim()) : '';
+    var fecha = r.fecha ? escapeHtml(String(r.fecha).trim()) : '';
+    var meta = [servicio, fecha].filter(Boolean).join(' · ');
+    var inicial = escapeHtml(nombreRaw.charAt(0).toUpperCase());
+
+    return '<article class="review-card">' +
+      starsHtml(r.puntaje) +
+      '<p class="review-text">“' + texto + '”</p>' +
+      '<footer class="review-meta">' +
+        '<span class="review-avatar" aria-hidden="true">' + inicial + '</span>' +
+        '<div class="review-author"><b>' + nombre + '</b>' +
+        (meta ? '<span>' + meta + '</span>' : '') +
+        '</div>' +
+      '</footer>' +
+    '</article>';
+  }
+
+  function renderReviews(target, limit) {
+    if (!target) return;
+    var list = REVIEWS.slice();
+    if (limit) list = list.slice(0, limit);
+
+    if (!list.length) {
+      var isHome = target.id === 'resenasHome';
+      target.innerHTML = '<div class="review-empty">' +
+        '<span class="review-empty-ico" aria-hidden="true">★</span>' +
+        '<h3>Todavía no hay reseñas publicadas</h3>' +
+        '<p>Si ya te atendimos, contanos cómo te fue. Las revisamos y las publicamos con tu permiso.</p>' +
+        (isHome ? '' : '<a class="btn btn--primary" href="#dejar-resena">Dejar mi reseña</a>') +
+      '</div>';
+    } else {
+      target.innerHTML = list.map(reviewCardHtml).join('');
+    }
+
+    var allLink = $('[data-reviews-all]');
+    if (allLink) allLink.hidden = REVIEWS.length <= 3;
+  }
+
+  renderReviews($('#resenasHome'), 3);
+  renderReviews($('#resenasList'));
+
+  /* ---------- Formulario de reseña → WhatsApp ---------- */
+  var reviewForm = $('#reviewForm');
+  if (reviewForm) {
+    reviewForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nombre = (($('#reviewNombre') || {}).value || '').trim();
+      var puntaje = (($('#reviewPuntaje') || {}).value || '').trim();
+      var servicio = (($('#reviewServicio') || {}).value || '').trim();
+      var texto = (($('#reviewTexto') || {}).value || '').trim();
+      var autorizo = $('#reviewAutorizo');
+      var status = $('#reviewStatus');
+
+      if (!nombre || !puntaje || !texto || !autorizo || !autorizo.checked) {
+        reviewForm.reportValidity();
+        return;
+      }
+
+      var mensaje = 'Hola Ajustek, quiero dejar una reseña:\n\n' +
+        'Nombre: ' + nombre + '\n' +
+        'Puntaje: ' + puntaje + '/5\n' +
+        (servicio ? 'Equipo o servicio: ' + servicio + '\n' : '') +
+        'Reseña: ' + texto + '\n\n' +
+        'Autorizo la publicación de mi nombre, puntaje, equipo o servicio y comentario en el sitio: Sí.';
+
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(mensaje);
+      window.open(url, '_blank', 'noopener');
+
+      if (status) {
+        status.textContent = 'Se abrió WhatsApp con tu reseña. Enviá el mensaje para que nos llegue.';
+        status.hidden = false;
+      }
+    });
+  }
+
   /* ============================================================
      COOKIES
      ============================================================ */
