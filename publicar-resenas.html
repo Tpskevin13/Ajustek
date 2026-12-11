@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicar reseñas — Ajustek</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f6fde">
+<link rel="icon" href="assets/img/favicon.png" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-page">
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-tile.png" alt="" width="38" height="38">
+      <span class="brand-word">AJUSTEK</span>
+    </a>
+    <span class="admin-badge">Herramienta local</span>
+    <a class="btn btn--ghost btn--sm header-cta" href="resenas.html" aria-label="Ver reseñas públicas">Ver reseñas</a>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1" class="admin-main">
+  <div class="container">
+    <div class="admin-intro">
+      <span class="eyebrow">Publicación</span>
+      <h1>Armar la lista de reseñas</h1>
+      <p>Agregá solo reseñas reales y autorizadas. Al terminar, descargá <code>resenas.js</code> y reemplazá el archivo en la carpeta <code>assets/data/</code> — esta página no publica nada por sí sola.</p>
+    </div>
+
+    <div class="admin-grid">
+      <section class="admin-card" aria-labelledby="adminFormTitle">
+        <div class="admin-card-head">
+          <h2 id="adminFormTitle">Agregar o editar</h2>
+          <span class="admin-muted">Los cambios quedan en un borrador local</span>
+        </div>
+
+        <form id="adminForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="adminNombre">Nombre</label>
+              <input id="adminNombre" name="nombre" type="text" maxlength="60" placeholder="Como va a aparecer" required>
+            </div>
+            <div class="field">
+              <label for="adminPuntaje">Puntaje</label>
+              <select id="adminPuntaje" name="puntaje" required>
+                <option value="">Elegí una opción</option>
+                <option value="5">★★★★★ — Excelente</option>
+                <option value="4">★★★★☆ — Muy bueno</option>
+                <option value="3">★★★☆☆ — Bueno</option>
+                <option value="2">★★☆☆☆ — Regular</option>
+                <option value="1">★☆☆☆☆ — Malo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="adminServicio">Equipo o servicio <span class="optional">(opcional)</span></label>
+              <input id="adminServicio" name="servicio" type="text" maxlength="60" placeholder="Notebook, PC, celular…">
+            </div>
+            <div class="field">
+              <label for="adminFecha">Fecha <span class="optional">(opcional)</span></label>
+              <input id="adminFecha" name="fecha" type="text" maxlength="30" placeholder="diciembre 2026">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="adminTexto">Reseña</label>
+            <textarea id="adminTexto" name="texto" maxlength="700" minlength="10" placeholder="Texto de la reseña" required></textarea>
+            <span class="field-hint"><span id="adminCount">0</span>/700 caracteres · mínimo 10</span>
+          </div>
+
+          <div class="check-field">
+            <input type="checkbox" id="adminAutorizo" name="autorizo" required>
+            <label for="adminAutorizo">Confirmo que la persona autorizó la publicación de su nombre, puntaje, equipo o servicio y comentario.</label>
+          </div>
+
+          <p class="field-error" id="adminError" role="alert" hidden></p>
+
+          <div class="admin-form-actions">
+            <button class="btn btn--primary" type="submit" id="adminSubmit">Agregar reseña</button>
+            <button class="btn btn--ghost" type="button" id="adminCancel" hidden>Cancelar edición</button>
+          </div>
+          <p class="admin-status" id="adminStatus" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <aside class="admin-side">
+        <section class="admin-card" aria-labelledby="adminPreviewTitle">
+          <div class="admin-card-head">
+            <h2 id="adminPreviewTitle">Vista previa</h2>
+            <span class="admin-muted">Así se ve en el sitio</span>
+          </div>
+          <div class="admin-preview" id="adminPreview"></div>
+        </section>
+
+        <section class="admin-card" aria-labelledby="adminListTitle">
+          <div class="admin-card-head">
+            <h2 id="adminListTitle">Reseñas en la lista <span class="admin-count" id="adminListCount">0</span></h2>
+          </div>
+          <div class="admin-list" id="adminList"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="admin-card admin-export" aria-labelledby="adminExportTitle">
+      <div class="admin-card-head">
+        <div>
+          <h2 id="adminExportTitle">Publicar en el sitio</h2>
+          <p>Descargá el archivo y reemplazá <code>assets/data/resenas.js</code> en tu copia del sitio. El cambio se ve cuando se actualiza GitHub Pages.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn--ghost" type="button" id="adminCopy">Copiar código</button>
+          <button class="btn btn--primary" type="button" id="adminDownload">Descargar resenas.js</button>
+        </div>
+      </div>
+      <ol class="admin-steps">
+        <li><span aria-hidden="true">1</span> Descargá el archivo generado.</li>
+        <li><span aria-hidden="true">2</span> Reemplazá <code>assets/data/resenas.js</code> en tu copia.</li>
+        <li><span aria-hidden="true">3</span> Subí el cambio a GitHub.</li>
+      </ol>
+      <p class="admin-warning">Esta herramienta guarda un borrador en este navegador. No se envía nada a ningún servidor.</p>
+      <p class="admin-status" id="adminExportStatus" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <div class="admin-draft">
+      <button class="btn btn--ghost btn--sm" type="button" id="adminDiscard">Descartar borrador y cargar el archivo publicado</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="adminClear">Vaciar lista</button>
+    </div>
+  </div>
+</main>
+
+<footer class="admin-footer">
+  <div class="container">
+    <span>Ajustek · Herramienta interna de reseñas</span>
+    <a href="resenas.html">Volver a reseñas</a>
+  </div>
+</footer>
+
+<script src="assets/data/resenas.js"></script>
+<script src="assets/js/admin-resenas.js"></script>
+</body>
+</html>

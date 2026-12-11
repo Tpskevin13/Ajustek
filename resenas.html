@@ -15,6 +15,11 @@
 <meta property="og:title" content="Reseñas de clientes — Ajustek">
 <meta property="og:description" content="Experiencias reales de clientes de Ajustek en General Las Heras. Dejá tu reseña.">
 <meta property="og:image" content="https://tpskevin13.github.io/Ajustek/assets/img/og.png">
+<meta property="og:image:alt" content="Ajustek — Servicio técnico de PC y notebooks en General Las Heras">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reseñas de clientes — Ajustek">
+<meta name="twitter:description" content="Experiencias reales de clientes de Ajustek en General Las Heras. Dejá tu reseña.">
+<meta name="twitter:image" content="https://tpskevin13.github.io/Ajustek/assets/img/og.png">
 <link rel="icon" href="assets/img/favicon.png" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +28,8 @@
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header" id="top">
   <div class="container header-inner">
@@ -50,7 +57,7 @@
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <section class="reviews-hero">
@@ -77,7 +84,11 @@
         <a class="btn btn--ghost" href="#dejar-resena">Escribir una reseña</a>
       </div>
 
-      <div class="reviews-grid" id="resenasList"></div>
+      <div class="reviews-grid" id="resenasList">
+        <noscript>
+          <p class="review-empty">Las reseñas se muestran con JavaScript. Si querés dejar la tuya, <a href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20dejar%20una%20rese%C3%B1a." target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
+        </noscript>
+      </div>
     </div>
   </section>
 
@@ -92,22 +103,32 @@
 
       <div class="review-form-card">
         <form id="reviewForm" novalidate>
+          <noscript>
+            <p class="fine">El formulario necesita JavaScript. <a href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20dejar%20una%20rese%C3%B1a." target="_blank" rel="noopener">Enviá tu reseña por WhatsApp</a>.</p>
+          </noscript>
           <div class="form-row">
             <div class="field">
               <label for="reviewNombre">Tu nombre</label>
               <input id="reviewNombre" name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Nombre" required>
             </div>
-            <div class="field">
-              <label for="reviewPuntaje">Puntaje</label>
-              <select id="reviewPuntaje" name="puntaje" required>
-                <option value="">Elegí una opción</option>
-                <option value="5">★★★★★ — Excelente</option>
-                <option value="4">★★★★☆ — Muy bueno</option>
-                <option value="3">★★★☆☆ — Bueno</option>
-                <option value="2">★★☆☆☆ — Regular</option>
-                <option value="1">★☆☆☆☆ — Malo</option>
-              </select>
-            </div>
+            <fieldset class="field rating-field" aria-describedby="ratingHint">
+              <legend>Puntaje</legend>
+              <div class="rating" id="reviewRating">
+                <input type="radio" id="star1" name="puntaje" value="1">
+                <label for="star1"><span aria-hidden="true">★</span><span class="visually-hidden">1 estrella — Malo</span></label>
+                <input type="radio" id="star2" name="puntaje" value="2">
+                <label for="star2"><span aria-hidden="true">★</span><span class="visually-hidden">2 estrellas — Regular</span></label>
+                <input type="radio" id="star3" name="puntaje" value="3">
+                <label for="star3"><span aria-hidden="true">★</span><span class="visually-hidden">3 estrellas — Bueno</span></label>
+                <input type="radio" id="star4" name="puntaje" value="4">
+                <label for="star4"><span aria-hidden="true">★</span><span class="visually-hidden">4 estrellas — Muy bueno</span></label>
+                <input type="radio" id="star5" name="puntaje" value="5">
+                <label for="star5"><span aria-hidden="true">★</span><span class="visually-hidden">5 estrellas — Excelente</span></label>
+              </div>
+              <p class="rating-value" id="ratingValue" aria-hidden="true">Elegí de 1 a 5 estrellas</p>
+              <p class="field-hint" id="ratingHint">Podés usar las flechas del teclado.</p>
+              <p class="field-error" id="ratingError" role="alert" hidden></p>
+            </fieldset>
           </div>
 
           <div class="field">
@@ -118,7 +139,23 @@
           <div class="field">
             <label for="reviewTexto">Tu reseña</label>
             <textarea id="reviewTexto" name="texto" maxlength="700" minlength="10" placeholder="Contanos qué te pareció el servicio…" required></textarea>
-            <span class="field-hint">Máximo 700 caracteres.</span>
+            <span class="field-hint"><span id="reviewCount">0</span>/700 caracteres · mínimo 10</span>
+          </div>
+
+          <div class="review-preview" id="reviewPreview">
+            <div class="review-preview-head">
+              <span class="eyebrow">Vista previa</span>
+              <span class="review-preview-note">Así se va a ver tu reseña</span>
+            </div>
+            <article class="review-card review-card--preview">
+              <h3 class="visually-hidden">Vista previa de tu reseña</h3>
+              <div class="review-stars" id="previewStars" role="img" aria-label="Sin puntaje seleccionado">☆☆☆☆☆</div>
+              <p class="review-text" id="previewText">Tu reseña aparecerá acá.</p>
+              <footer class="review-meta">
+                <span class="review-avatar" id="previewAvatar" aria-hidden="true">?</span>
+                <div class="review-author"><b id="previewName">Tu nombre</b><span id="previewMeta">Equipo o servicio</span></div>
+              </footer>
+            </article>
           </div>
 
           <div class="check-field">
@@ -141,14 +178,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo-tile.png" alt="Ajustek" width="42" height="42">
+          <img src="assets/img/logo-tile.png" alt="" width="42" height="42">
           <span class="brand-word">AJUSTEK</span>
         </a>
         <p>Servicio técnico de PC, notebooks y celulares en General Las Heras. Diagnóstico claro, presupuesto antes de reparar y garantía de 30 días.</p>
       </div>
 
       <div class="footer-col">
-        <h4>Navegación</h4>
+        <h3>Navegación</h3>
         <a href="index.html#servicios">Servicios</a>
         <a href="index.html#proceso">Cómo trabajamos</a>
         <a href="resenas.html">Reseñas</a>
@@ -157,7 +194,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Servicios</h4>
+        <h3>Servicios</h3>
         <a href="index.html#servicios">Diagnóstico</a>
         <a href="index.html#servicios">Limpieza y temperatura</a>
         <a href="index.html#servicios">Sistema y programas</a>
@@ -166,7 +203,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Contacto</h4>
+        <h3>Contacto</h3>
         <a href="https://wa.me/5492227597020" target="_blank" rel="noopener">WhatsApp</a>
         <a href="tel:+5492227597020">+54 9 2227 59-7020</a>
         <a href="mailto:ajustekcontacto@gmail.com">ajustekcontacto@gmail.com</a>
@@ -185,9 +222,11 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20consultar%20por%20mi%20equipo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+<aside class="wa-float" aria-label="Contacto rápido">
+<a class="wa-float-btn" href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20consultar%20por%20mi%20equipo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.04a9.9 9.9 0 0 0-8.5 14.97L2 22l5.12-1.5a9.9 9.9 0 1 0 4.92-18.46Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.04.89.9-2.96-.2-.31a8.2 8.2 0 1 1 6.82 3.7Zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.13.17 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
 </a>
+</aside>
 
 <!-- ================= COOKIES ================= -->
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies" aria-live="polite">
@@ -195,7 +234,7 @@
     <img src="assets/img/logo-tile.png" alt="">
     <strong>Cookies y privacidad</strong>
   </div>
-  <p>Usamos almacenamiento técnico para recordar tu elección. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
+  <p>Usamos almacenamiento técnico para recordar tu elección y una cookie de verificación. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
   <div class="cb-actions">
     <button class="btn btn--primary" type="button" data-cookie-accept>Aceptar todas</button>
     <button class="btn btn--ghost" type="button" data-cookie-reject>Rechazar</button>

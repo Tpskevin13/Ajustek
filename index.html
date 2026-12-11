@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajustek — Servicio técnico de PC y notebooks en General Las Heras</title>
-<meta name="description" content="Servicio técnico de PC, notebooks y celulares en General Las Heras: diagnóstico completo con informe, presupuesto antes de reparar y garantía de 30 días en la mano de obra. Pedí tu turno por WhatsApp.">
+<meta name="description" content="Servicio técnico de PC y notebooks en General Las Heras. Diagnóstico, presupuesto antes de reparar y garantía de 30 días. Pedí turno por WhatsApp.">
 <link rel="canonical" href="https://tpskevin13.github.io/Ajustek/">
 <meta name="theme-color" content="#0f6fde">
 <meta property="og:type" content="website">
@@ -14,12 +14,18 @@
 <meta property="og:title" content="Ajustek — Tu equipo, a punto">
 <meta property="og:description" content="Diagnóstico completo, presupuesto antes de reparar y garantía de 30 días. Servicio técnico en General Las Heras.">
 <meta property="og:image" content="https://tpskevin13.github.io/Ajustek/assets/img/og.png">
+<meta property="og:image:alt" content="Ajustek — Servicio técnico de PC y notebooks en General Las Heras">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ajustek — Tu equipo, a punto">
+<meta name="twitter:description" content="Diagnóstico completo, presupuesto antes de reparar y garantía de 30 días. Servicio técnico en General Las Heras.">
+<meta name="twitter:image" content="https://tpskevin13.github.io/Ajustek/assets/img/og.png">
 <link rel="icon" href="assets/img/favicon.png" sizes="any">
 <link rel="apple-touch-icon" href="assets/img/logo-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/estilos.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,6 +34,7 @@
   "url": "https://tpskevin13.github.io/Ajustek/",
   "description": "Servicio técnico de PC, notebooks y celulares en General Las Heras, Buenos Aires.",
   "image": "https://tpskevin13.github.io/Ajustek/assets/img/og.png",
+  "logo": "https://tpskevin13.github.io/Ajustek/assets/img/logo-tile.png",
   "telephone": "+5492227597020",
   "email": "ajustekcontacto@gmail.com",
   "address": {
@@ -35,6 +42,7 @@
     "streetAddress": "Chacabuco 675",
     "addressLocality": "General Las Heras",
     "addressRegion": "Buenos Aires",
+    "postalCode": "1741",
     "addressCountry": "AR"
   },
   "areaServed": "General Las Heras"
@@ -42,6 +50,8 @@
 </script>
 </head>
 <body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header" id="top">
   <div class="container header-inner">
@@ -69,7 +79,7 @@
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
   <!-- ================= HERO ================= -->
   <section class="hero">
@@ -144,8 +154,9 @@
   </section>
 
   <!-- ================= CONFIANZA ================= -->
-  <section class="trust" aria-label="Por qué elegir Ajustek">
+  <section class="trust">
     <div class="container">
+      <h2 class="visually-hidden">Por qué elegir Ajustek</h2>
       <div class="trust-grid">
         <div class="trust-item reveal">
           <span class="ico-box">
@@ -343,10 +354,14 @@
         <p class="lead">Experiencias reales de personas que ya pasaron por Ajustek.</p>
       </div>
 
-      <div class="reviews-grid" id="resenasHome"></div>
+      <div class="reviews-grid" id="resenasHome">
+        <noscript>
+          <p class="review-empty">Las reseñas se muestran con JavaScript. <a href="resenas.html">Mirá la página de reseñas</a>.</p>
+        </noscript>
+      </div>
 
       <div class="reviews-cta reveal">
-        <a class="btn btn--primary" href="resenas.html">Dejar mi reseña</a>
+        <a class="btn btn--primary" href="resenas.html#dejar-resena">Dejar mi reseña</a>
         <a class="link-arrow" href="resenas.html" data-reviews-all hidden>Ver todas las reseñas
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
@@ -453,6 +468,9 @@
           <p class="hint">Completá los datos y se abre WhatsApp con el mensaje listo para enviar.</p>
 
           <form id="waForm" novalidate>
+            <noscript>
+              <p class="fine">El formulario necesita JavaScript. <a href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20un%20presupuesto%20para%20mi%20equipo." target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>
+            </noscript>
             <div class="form-row">
               <div class="field">
                 <label for="nombre">Tu nombre</label>
@@ -485,14 +503,14 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo-tile.png" alt="Ajustek" width="42" height="42">
+          <img src="assets/img/logo-tile.png" alt="" width="42" height="42">
           <span class="brand-word">AJUSTEK</span>
         </a>
         <p>Servicio técnico de PC, notebooks y celulares en General Las Heras. Diagnóstico claro, presupuesto antes de reparar y garantía de 30 días.</p>
       </div>
 
       <div class="footer-col">
-        <h4>Navegación</h4>
+        <h3>Navegación</h3>
         <a href="#servicios">Servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="resenas.html">Reseñas</a>
@@ -501,7 +519,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Servicios</h4>
+        <h3>Servicios</h3>
         <a href="#servicios">Diagnóstico</a>
         <a href="#servicios">Limpieza y temperatura</a>
         <a href="#servicios">Sistema y programas</a>
@@ -510,7 +528,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Contacto</h4>
+        <h3>Contacto</h3>
         <a href="https://wa.me/5492227597020" target="_blank" rel="noopener">WhatsApp</a>
         <a href="tel:+5492227597020">+54 9 2227 59-7020</a>
         <a href="mailto:ajustekcontacto@gmail.com">ajustekcontacto@gmail.com</a>
@@ -529,9 +547,11 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20consultar%20por%20mi%20equipo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+<aside class="wa-float" aria-label="Contacto rápido">
+<a class="wa-float-btn" href="https://wa.me/5492227597020?text=Hola%20Ajustek%2C%20quiero%20consultar%20por%20mi%20equipo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.04a9.9 9.9 0 0 0-8.5 14.97L2 22l5.12-1.5a9.9 9.9 0 1 0 4.92-18.46Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.04.89.9-2.96-.2-.31a8.2 8.2 0 1 1 6.82 3.7Zm4.5-6.14c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.13.17 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
 </a>
+</aside>
 
 <!-- ================= COOKIES ================= -->
 <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies" aria-live="polite">
@@ -539,7 +559,7 @@
     <img src="assets/img/logo-tile.png" alt="">
     <strong>Cookies y privacidad</strong>
   </div>
-  <p>Usamos almacenamiento técnico para recordar tu elección. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
+  <p>Usamos almacenamiento técnico para recordar tu elección y una cookie de verificación. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
   <div class="cb-actions">
     <button class="btn btn--primary" type="button" data-cookie-accept>Aceptar todas</button>
     <button class="btn btn--ghost" type="button" data-cookie-reject>Rechazar</button>

@@ -2,7 +2,10 @@
    AJUSTEK · Reseñas publicadas
    ------------------------------------------------------------
    Para publicar una reseña, copiá el ejemplo de abajo, quitale
-   las barras // del principio y completá los datos:
+   las barras // del principio y completá los datos.
+
+   Para armar este archivo sin editar código, abrí
+   publicar-resenas.html en el navegador.
 
      nombre:   como querés que aparezca
      puntaje:  1 a 5

@@ -15,7 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
-<body>
+<body class="legal-page">
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -23,11 +25,11 @@
       <img src="assets/img/logo-tile.png" alt="" width="38" height="38">
       <span class="brand-word">AJUSTEK</span>
     </a>
-    <a class="btn btn--ghost btn--sm header-cta" style="margin-left:auto" href="index.html">Volver al sitio</a>
+    <a class="btn btn--ghost btn--sm header-cta" href="index.html">Volver al sitio</a>
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
   <section class="legal-hero">
     <div class="container">
       <a class="back-link" href="index.html">
@@ -40,7 +42,7 @@
     </div>
   </section>
 
-  <section class="legal-body">
+  <div class="legal-body">
     <div class="container legal-layout">
       <aside class="legal-toc" aria-label="Contenido">
         <h2>Contenido</h2>
@@ -138,12 +140,12 @@
         <p>Por consultas sobre estos Términos: <a href="mailto:ajustekcontacto@gmail.com">ajustekcontacto@gmail.com</a> o WhatsApp al <a href="https://wa.me/5492227597020">+54 9 2227 59-7020</a>.</p>
       </article>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-bottom" style="border-top:0">
+    <div class="footer-bottom footer-bottom--legal">
       <span>© <span id="year">2026</span> Ajustek · General Las Heras, Buenos Aires</span>
       <div class="legal-links">
         <a href="index.html">Inicio</a>
@@ -161,7 +163,7 @@
     <img src="assets/img/logo-tile.png" alt="">
     <strong>Cookies y privacidad</strong>
   </div>
-  <p>Usamos almacenamiento técnico para recordar tu elección. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
+  <p>Usamos almacenamiento técnico para recordar tu elección y una cookie de verificación. Las cookies de análisis son opcionales y no se activan sin tu permiso. <a href="privacidad.html#cookies">Ver política</a>.</p>
   <div class="cb-actions">
     <button class="btn btn--primary" type="button" data-cookie-accept>Aceptar todas</button>
     <button class="btn btn--ghost" type="button" data-cookie-reject>Rechazar</button>
